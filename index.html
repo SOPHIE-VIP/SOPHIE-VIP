@@ -1,0 +1,1457 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang-key="title">Sophie Exclusive - Conteúdos VIP</title>
+    <meta name="description" data-lang-key="description" content="Acesse conteúdos exclusivos e sensuais da Sophie. Desfrute de uma experiência VIP e personalizada.">
+    <meta name="keywords" content="Sophie, exclusive, conteúdo adulto, VIP, OnlyFans, Telegram, sensual, privado, Brasil, nude, sexy">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Reset básico */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: #111;
+            color: #fff;
+            line-height: 1.6;
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        body.loaded {
+            opacity: 1;
+        }
+
+        /* Seções e Estrutura */
+        section, .page-header, footer {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Barra de Navegação */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(17, 17, 17, 0.9);
+            backdrop-filter: blur(5px);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .navbar .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #ff3399;
+            text-decoration: none;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        .navbar-links {
+            display: flex;
+            gap: 25px;
+        }
+        .navbar-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .navbar-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: #ff3399;
+            transition: width 0.3s ease;
+        }
+        .navbar-links a:hover::after, .navbar-links a.active::after {
+            width: 100%;
+        }
+
+        /* Seletor de Idioma (na barra de navegação) */
+        .lang-selector-nav {
+            margin-left: 25px;
+        }
+        .lang-selector-nav button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            padding: 8px 12px;
+            margin-left: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .lang-selector-nav button:hover, .lang-selector-nav button.active {
+            background: #ff3399;
+        }
+
+        /* Menu Hamburger */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        .hamburger .bar {
+            width: 25px;
+            height: 3px;
+            background-color: #fff;
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* Telas de Boas-Vindas */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+            background: linear-gradient(135deg, #ff0055, #ff3399);
+        }
+        .welcome-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .background-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        .welcome-screen::after { 
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); 
+            z-index: -1;
+        }
+        .welcome-content {
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        .welcome-screen h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            animation: fadeInScale 1s forwards;
+        }
+        .welcome-screen p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #fff8;
+            animation: fadeInScale 1.5s forwards;
+        }
+        .language-selection {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            animation: fadeInScale 2s forwards;
+        }
+        .language-selection .lang-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 150px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .language-selection .lang-card:hover {
+            background: #fff;
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        .language-selection .lang-card:hover .flag-icon,
+        .language-selection .lang-card:hover h3 {
+            color: #ff3399;
+        }
+        .language-selection .lang-card h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-top: 10px;
+        }
+        .language-selection .flag-icon {
+            font-size: 2.5rem;
+            color: #fff;
+            transition: color 0.3s;
+        }
+        /* Botão principal na tela de boas-vindas */
+        .welcome-cta {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 35px;
+            background: #111;
+            color: #ff3399;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+        }
+        .welcome-cta:hover {
+            background: #000;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255,51,153,0.6);
+        }
+        /* Botão para negar idade */
+        .age-deny {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #fff;
+        }
+        .age-deny a {
+            color: #fff;
+            text-decoration: underline;
+            transition: color 0.3s;
+        }
+        .age-deny a:hover {
+            color: #ff3399;
+        }
+
+        /* Animações */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* Header Principal (agora page-header para evitar conflito com navbar) */
+        .page-header {
+            background: linear-gradient(135deg, #ff0055, #ff3399);
+            position: relative;
+            padding-top: 100px; /* Para dar espaço para a navbar fixa */
+        }
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: rgba(0,0,0,0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5) inset;
+        }
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .page-header p {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            color: #fff8;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .header-cta {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 35px;
+            background: #111;
+            color: #ff3399;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+        .header-cta:hover {
+            background: #000;
+            transform: scale(1.05);
+            animation: none;
+        }
+
+        /* Botão flutuante de conversão */
+        .floating-cta {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff0055, #ff3399);
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .floating-cta:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #ff3399, #ff0055);
+        }
+        .floating-cta i {
+            margin-right: 10px;
+        }
+
+        /* Seção de Benefícios */
+        .benefits-section {
+            background: #0d0d0d;
+            padding: 80px 20px;
+        }
+        .benefits-section h2 {
+            font-size: 2.5rem;
+            color: #ff3399;
+            margin-bottom: 40px;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .benefit-item {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+        .benefit-item:hover {
+            transform: translateY(-10px);
+        }
+        .benefit-item .icon {
+            font-size: 3rem;
+            color: #ff3399;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255,51,153,0.7);
+        }
+        .benefit-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        /* Cards de Prévia */
+        .cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .card {
+            background: #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(255,0,85,0.4);
+            transition: transform 0.3s, box-shadow 0.3s, border 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255,0,85,0.6);
+            border: 2px solid #ff3399;
+        }
+        .card-media {
+            position: relative;
+            overflow: hidden;
+        }
+        .card-media video,
+        .card-media img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease-in-out;
+            display: block;
+        }
+        .card-media:hover video,
+        .card-media:hover img {
+            transform: scale(1.1);
+        }
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .card-media:hover .card-overlay {
+            opacity: 1;
+        }
+        .card-overlay h2, .card-overlay p {
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .card-content h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ff3399;
+        }
+        .card-content a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #ff0055, #ff3399);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.3s;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .card-content a::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transition: width 0.4s, height 0.4s;
+            transform: translate(-50%, -50%);
+        }
+        .card-content a:hover {
+            background: linear-gradient(135deg, #ff3399, #ff0055);
+            transform: translateY(-3px);
+        }
+        .card-content a:hover::after {
+            width: 200px;
+            height: 200px;
+        }
+        .card-content a i {
+            margin-right: 8px;
+            transition: transform 0.3s;
+        }
+        .card-content a:hover i {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        /* Seção "Sobre Mim" */
+        .about {
+            background: #111;
+        }
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ff3399;
+        }
+        .about p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        .about-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #ff3399;
+            box-shadow: 0 0 20px rgba(255,51,153,0.5);
+            transition: transform 0.5s;
+        }
+        .about-image:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        /* Seção de Conteúdo Exclusivo (Galeria) */
+        .exclusive-content-section {
+            background: #0d0d0d;
+            padding: 80px 20px;
+        }
+        .exclusive-content-section h2 {
+            font-size: 2.5rem;
+            color: #ff3399;
+            margin-bottom: 40px;
+        }
+        .locked-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .locked-gallery-item {
+            position: relative;
+            cursor: pointer;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        .locked-gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255,0,85,0.4);
+        }
+        .locked-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(8px) brightness(0.6);
+            transition: filter 0.5s ease-in-out;
+        }
+        .locked-gallery-item:hover img {
+            filter: blur(4px) brightness(0.8);
+        }
+        .locked-gallery-item .lock-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+        .locked-gallery-item .lock-overlay i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .locked-gallery-item .lock-overlay p {
+            font-weight: 600;
+        }
+
+        /* Seção de Preços */
+        .pricing-section {
+            background: #1a1a1a;
+            padding: 80px 20px;
+        }
+        .pricing-section h2 {
+            font-size: 2.5rem;
+            color: #ff3399;
+            margin-bottom: 40px;
+        }
+        .pricing-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .pricing-card {
+            background: #111;
+            border-radius: 15px;
+            padding: 30px;
+            width: 300px;
+            box-shadow: 0 8px 20px rgba(255,0,85,0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .pricing-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(255,0,85,0.6);
+        }
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            color: #ff3399;
+            margin-bottom: 10px;
+        }
+        .pricing-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .pricing-card .price-info {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .pricing-card li {
+            margin-bottom: 10px;
+            color: #eee;
+        }
+        .pricing-card li i {
+            color: #ff3399;
+            margin-right: 10px;
+        }
+        .payment-methods {
+            margin-top: 20px;
+        }
+        .payment-methods i {
+            font-size: 2rem;
+            margin: 0 10px;
+            color: #ff3399;
+        }
+        .pricing-card .buy-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff0055, #ff3399);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: background 0.3s;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        .pricing-card .buy-button:hover {
+            background: linear-gradient(135deg, #ff3399, #ff0055);
+        }
+
+        /* Avaliações */
+        .reviews {
+            background: #0d0d0d;
+        }
+        .reviews h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #ff3399;
+        }
+        .review-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+        .review {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 15px;
+            width: 250px;
+            box-shadow: 0 8px 20px rgba(255,0,85,0.3);
+            text-align: left;
+            position: relative;
+        }
+        .review::before {
+            content: "“";
+            font-size: 3rem;
+            color: #ff3399;
+            position: absolute;
+            top: -20px;
+            left: 15px;
+        }
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .review p {
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        .review h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ff0055;
+            margin: 0;
+        }
+
+        /* FAQ */
+        .faq {
+            background: #111;
+        }
+        .faq h2 {
+            font-size: 2.5rem;
+            color: #ff3399;
+            margin-bottom: 30px;
+        }
+        .faq-item {
+            background: #1a1a1a;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            color: #ff3399;
+        }
+        .faq-answer {
+            display: none;
+            padding-top: 15px;
+            border-top: 1px solid #333;
+            margin-top: 15px;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Rodapé */
+        footer {
+            background: #0d0d0d;
+            border-top: 1px solid #333;
+            color: #aaa;
+            padding: 40px 20px;
+        }
+        .social-icons a {
+            color: #fff;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+        .social-icons a:hover {
+            color: #ff3399;
+            transform: translateY(-3px);
+        }
+        footer .links a {
+            color: #aaa;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        footer .links a:hover {
+            color: #ff3399;
+        }
+
+        /* Media Queries para Responsividade */
+        @media(max-width: 768px) {
+            .cards, .review-list, .pricing-cards, .benefits-grid { flex-direction: column; align-items: center; }
+            .page-header h1 { font-size: 2.5rem; }
+            .header-cta { padding: 12px 30px; font-size: 1rem; }
+            .about-image { width: 200px; height: 200px; }
+            .language-selection .lang-card { padding: 20px; width: 120px; }
+
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+            .navbar-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+            .navbar-links.active {
+                display: flex;
+            }
+            .hamburger {
+                display: block;
+                position: absolute;
+                right: 20px;
+                top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-screen" id="age-gate">
+        <video autoplay loop muted playsinline class="background-video" poster="https://assets.mixkit.co/videos/preview/mixkit-sensual-womans-lips-are-moving-47672-large.mp4">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-sensual-womans-lips-are-moving-47672-large.mp4" type="video/mp4">
+        </video>
+        <div class="welcome-content">
+            <h1 data-lang-key="age_gate_title">Você tem 18 anos ou mais?</h1>
+            <p data-lang-key="age_gate_subtitle">Este site contém material adulto. Por favor, confirme sua idade.</p>
+            <button class="welcome-cta" onclick="confirmAge()" data-lang-key="age_gate_confirm">Sim, tenho 18 anos ou mais</button>
+            <p class="age-deny">
+                <a href="https://google.com" data-lang-key="age_gate_deny" aria-label="Negar acesso e sair do site">Não, por favor, me tire daqui.</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="welcome-screen" id="welcome-screen-lang">
+        <video autoplay loop muted playsinline class="background-video" poster="https://assets.mixkit.co/videos/preview/mixkit-sensual-womans-lips-are-moving-47672-large.mp4">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-sensual-womans-lips-are-moving-47672-large.mp4" type="video/mp4">
+        </video>
+        <div class="welcome-content">
+            <h1 data-lang-key="welcome_title">Bem-vindo(a)</h1>
+            <p data-lang-key="welcome_subtitle">Pronto(a) para descobrir?</p>
+            <div class="language-selection">
+                <div class="lang-card" onclick="selectLanguage('pt-BR')" aria-label="Selecionar idioma português">
+                    <i class="fas fa-flag-brazil flag-icon"></i>
+                    <h3 data-lang-key="lang_pt">Português</h3>
+                </div>
+                <div class="lang-card" onclick="selectLanguage('en')" aria-label="Select English language">
+                    <i class="fas fa-flag-usa flag-icon"></i>
+                    <h3 data-lang-key="lang_en">Inglês</h3>
+                </div>
+                <div class="lang-card" onclick="selectLanguage('es')" aria-label="Seleccionar idioma español">
+                    <i class="fas fa-flag-spain flag-icon"></i>
+                    <h3 data-lang-key="lang_es">Espanhol</h3>
+                </div>
+            </div>
+            <a href="#" class="welcome-cta" onclick="showMainContent(event)" aria-label="Entrar no site">Entrar no meu mundo</a>
+        </div>
+    </div>
+
+    <main>
+
+        <nav class="navbar">
+            <a href="#" class="logo" aria-label="Página inicial">Sophie Exclusive</a>
+            <div class="navbar-links" id="navbar-links">
+                <a href="#about" data-lang-key="nav_about">Sobre</a>
+                <a href="#benefits" data-lang-key="nav_benefits">Benefícios</a>
+                <a href="#exclusive-content" data-lang-key="nav_exclusive_content">Conteúdo</a>
+                <a href="#pricing" data-lang-key="nav_pricing">Planos</a>
+                <a href="#reviews" data-lang-key="nav_reviews">Avaliações</a>
+                <a href="#faq" data-lang-key="nav_faq">FAQ</a>
+                <div class="lang-selector-nav">
+                    <button onclick="changeLanguage('pt-BR')" class="active" aria-label="Mudar para idioma português">PT</button>
+                    <button onclick="changeLanguage('en')" aria-label="Change to English language">EN</button>
+                    <button onclick="changeLanguage('es')" aria-label="Cambiar a idioma español">ES</button>
+                </div>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()" aria-label="Abrir menu de navegação">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </nav>
+
+        <header class="page-header">
+            <h1 data-lang-key="header_title">Sophie Exclusive</h1>
+            <p data-lang-key="header_subtitle">Conteúdos VIP e Sensuais para Clientes Especiais</p>
+            <a href="https://t.me/SophieExclusive_bot" target="_blank" class="header-cta" data-lang-key="header_cta">
+                <i class="fa-solid fa-crown"></i> Acessar Conteúdo VIP
+            </a>
+        </header>
+
+        <section class="cards container" id="preview">
+            <div class="card">
+                <div class="card-media">
+                    <video autoplay loop muted playsinline loading="lazy" class="card-video" poster="https://i.imgur.com/example-video-poster.jpg">
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-sensual-womans-lips-are-moving-47672-large.mp4" type="video/mp4">
+                    </video>
+                    <div class="card-overlay">
+                        <h2 data-lang-key="preview_title">Prévia Gratuita</h2>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <a href="https://t.me/onlyfansgprv" target="_blank" data-lang-key="preview_cta" class="cta-button glow-on-hover" aria-label="Ver prévia gratuita no Telegram">
+                        <i class="fa-solid fa-eye"></i> Ver Prévia
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-media">
+                    <img src="https://i.ibb.co/KpJVzcMc/1e560204139fbc4de713b46ccdee24c4.jpg?q=75&w=400&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Conteúdo exclusivo de acesso vitalício" loading="lazy">
+                    <div class="card-overlay">
+                        <h2 data-lang-key="lifetime_title">Conteúdo Vitalício</h2>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <a href="https://t.me/SophieExclusive_bot" target="_blank" data-lang-key="lifetime_cta" class="cta-button glow-on-hover" aria-label="Comprar acesso vitalício no Telegram">
+                        <i class="fa-solid fa-gem"></i> Acesso Vitalício
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="about container" id="about">
+            <img src="https://i.ibb.co/fzLC1Q92/IMG-2712.jpg?q=75&w=400&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Foto de perfil de Sophie, criadora de conteúdo" class="about-image" loading="lazy">
+            <h2 data-lang-key="about_title">Olá, Sou a Sophie! <span style="font-size: 1.5rem; color: #ff3399;"><i class="fa-solid fa-star"></i></span></h2>
+            <p data-lang-key="about_text_intro">
+                Bem-vindo(a) ao meu universo exclusivo. Aqui, você encontra uma coleção de conteúdos sensuais e íntimos, criados com muito carinho e dedicação para proporcionar uma experiência única e inesquecível. Minha missão é te levar a uma jornada de descoberta e prazer. Prepare-se para se surpreender!
+            </p>
+            <p data-lang-key="about_text_more">
+                Acredito que a **intimidade** é uma forma de arte. Cada foto, cada vídeo, é feito para criar uma conexão real e profunda com você. Gosto de explorar a criatividade e a sensualidade de maneiras que você não encontra em outro lugar. Quando você se junta a mim, você se torna parte de algo especial, onde cada detalhe é pensado para sua satisfação e prazer.
+            </p>
+        </section>
+
+        <section class="benefits-section container" id="benefits">
+            <h2 data-lang-key="benefits_title">Benefícios Exclusivos</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <i class="fas fa-lock-open icon"></i>
+                    <h3 data-lang-key="benefit1_title">Acesso Ilimitado</h3>
+                    <p data-lang-key="benefit1_text">Tenha acesso a todo o meu acervo de fotos e vídeos, sem restrições.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-magic icon"></i>
+                    <h3 data-lang-key="benefit2_title">Conteúdo Fresco</h3>
+                    <p data-lang-key="benefit2_text">Novos conteúdos são adicionados semanalmente para você nunca se cansar.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-user-secret icon"></i>
+                    <h3 data-lang-key="benefit3_title">Privacidade Total</h3>
+                    <p data-lang-key="benefit3_text">Sua identidade é 100% protegida. O acesso é seguro e discreto.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="exclusive-content-section container" id="exclusive-content">
+            <h2 data-lang-key="exclusive_content_title">Lançamentos Exclusivos</h2>
+            <p data-lang-key="exclusive_content_subtitle" style="max-width: 600px; margin: 0 auto 30px; font-size: 1.1rem; color: #ccc;">
+                Uma prévia do que te espera. Desbloqueie todo o acervo assinando um dos planos abaixo.
+            </p>
+            <div class="locked-gallery">
+                <div class="locked-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517590483838-8a07c3f3074d?q=75&w=400&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Imagem bloqueada de prévia de conteúdo exclusivo" loading="lazy">
+                    <div class="lock-overlay">
+                        <i class="fa-solid fa-lock"></i>
+                        <p data-lang-key="locked_item">Conteúdo Bloqueado</p>
+                    </div>
+                </div>
+                <div class="locked-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1549419137-f8319f6c0d60?q=75&w=400&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Imagem bloqueada de prévia de conteúdo VIP" loading="lazy">
+                    <div class="lock-overlay">
+                        <i class="fa-solid fa-lock"></i>
+                        <p data-lang-key="locked_item">Conteúdo Bloqueado</p>
+                    </div>
+                </div>
+                <div class="locked-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1573164713347-44a64c0f050f?q=75&w=400&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Imagem de prévia de galeria de fotos e vídeos" loading="lazy">
+                    <div class="lock-overlay">
+                        <i class="fa-solid fa-lock"></i>
+                        <p data-lang-key="locked_item">Conteúdo Bloqueado</p>
+                    </div>
+                </div>
+                <div class="locked-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1563721344405-b0d77f240959?q=75&w=400&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Capa de vídeo bloqueada do acervo Sophie" loading="lazy">
+                    <div class="lock-overlay">
+                        <i class="fa-solid fa-lock"></i>
+                        <p data-lang-key="locked_item">Conteúdo Bloqueado</p>
+                    </div>
+                </div>
+                <div class="locked-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1627091427847-ab8c08182747?q=75&w=400&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Prévia de foto íntima bloqueada para membros" loading="lazy">
+                    <div class="lock-overlay">
+                        <i class="fa-solid fa-lock"></i>
+                        <p data-lang-key="locked_item">Conteúdo Bloqueado</p>
+                    </div>
+                </div>
+                <div class="locked-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1596492328224-b15949d9c22e?q=75&w=400&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Capa de conteúdo sensual bloqueado" loading="lazy">
+                    <div class="lock-overlay">
+                        <i class="fa-solid fa-lock"></i>
+                        <p data-lang-key="locked_item">Conteúdo Bloqueado</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-section container" id="pricing">
+            <h2 data-lang-key="pricing_title">Liberte sua imaginação.</h2>
+            <p data-lang-key="pricing_spoiler" style="font-size: 1.2rem; color: #ffcccc; max-width: 600px; margin: 0 auto 40px;">
+                Escolha o plano que te leva a um nível de intimidade que você nunca imaginou.
+            </p>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3 data-lang-key="plan1_title">Acesso Mensal</h3>
+                    <div class="price">R$ 49,90</div>
+                    <div class="price-info" data-lang-key="plan1_info">Acesso por 30 dias</div>
+                    <ul>
+                        <li data-lang-key="plan1_item1"><i class="fa-solid fa-check"></i> Conteúdo completo da semana</li>
+                        <li data-lang-key="plan1_item2"><i class="fa-solid fa-check"></i> Novas postagens exclusivas</li>
+                        <li data-lang-key="plan1_item3"><i class="fa-solid fa-check"></i> Suporte VIP 24/7</li>
+                    </ul>
+                    <a href="https://t.me/SophieExclusive_bot" target="_blank" class="buy-button" data-lang-key="buy_button" aria-label="Comprar acesso mensal no Telegram">Comprar Acesso Mensal</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3 data-lang-key="plan2_title">Acesso Vitalício</h3>
+                    <div class="price">R$ 149,90</div>
+                    <div class="price-info" data-lang-key="plan2_info">Acesso ilimitado e exclusivo</div>
+                    <ul>
+                        <li data-lang-key="plan2_item1"><i class="fa-solid fa-check"></i> Todo o conteúdo atual e futuro</li>
+                        <li data-lang-key="plan2_item2"><i class="fa-solid fa-check"></i> Acesso prioritário a lançamentos</li>
+                        <li data-lang-key="plan2_item3"><i class="fa-solid fa-check"></i> Suporte VIP exclusivo</li>
+                    </ul>
+                    <a href="https://t.me/SophieExclusive_bot" target="_blank" class="buy-button" data-lang-key="buy_button" aria-label="Comprar acesso vitalício no Telegram">Comprar Acesso Vitalício</a>
+                </div>
+            </div>
+            <div class="payment-methods">
+                <h3 data-lang-key="payment_title">Métodos de Pagamento</h3>
+                <i class="fa-brands fa-cc-visa" title="Cartão de Crédito"></i>
+                <i class="fa-brands fa-cc-mastercard" title="Cartão de Crédito"></i>
+                <i class="fa-solid fa-qrcode" title="Pix"></i>
+            </div>
+        </section>
+
+        <section class="reviews container" id="reviews">
+            <h2 data-lang-key="reviews_title">O que os clientes dizem</h2>
+            <div class="review-list">
+                <div class="review">
+                    <div class="review-header">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=60&auto=format&fit=crop" alt="Avatar de cliente satisfeito" class="review-avatar">
+                        <h3>Lucas M.</h3>
+                    </div>
+                    <p data-lang-key="review1_text">O conteúdo é simplesmente incrível, vale cada centavo!</p>
+                </div>
+                <div class="review">
+                    <div class="review-header">
+                        <img src="https://images.unsplash.com/photo-1520155707828-568e613b5926?w=60&auto=format&fit=crop" alt="Avatar de cliente satisfeito" class="review-avatar">
+                        <h3>Bruna S.</h3>
+                    </div>
+                    <p data-lang-key="review2_text">Super recomendo, a experiência VIP é sensacional.</p>
+                </div>
+                <div class="review">
+                    <div class="review-header">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=60&auto=format&fit=crop" alt="Avatar de cliente satisfeito" class="review-avatar">
+                        <h3>Rafael T.</h3>
+                    </div>
+                    <p data-lang-key="review3_text">Não esperava algo tão profissional e sexy, adorei!</p>
+                </div>
+                <div class="review">
+                    <div class="review-header">
+                        <img src="https://images.unsplash.com/photo-1579783483458-83d021612947?w=60&auto=format&fit=crop" alt="Avatar de cliente satisfeito" class="review-avatar">
+                        <h3>Camila P.</h3>
+                    </div>
+                    <p data-lang-key="review4_text">Conteúdo exclusivo, de altíssima qualidade, perfeito.</p>
+                </div>
+                <div class="review">
+                    <div class="review-header">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=60&auto=format&fit=crop" alt="Avatar de cliente satisfeito" class="review-avatar">
+                        <h3>Gustavo F.</h3>
+                    </div>
+                    <p data-lang-key="review5_text">Vale muito a pena, atendimento rápido e conteúdo incrível!</p>
+                </div>
+                <div class="review">
+                    <div class="review-header">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654950?w=60&auto=format&fit=crop" alt="Avatar de cliente satisfeito" class="review-avatar">
+                        <h3>Ana L.</h3>
+                    </div>
+                    <p data-lang-key="review6_text">Simplesmente viciante, não consigo parar de conferir.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq container" id="faq">
+            <h2 data-lang-key="faq_title">Perguntas Frequentes</h2>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <h3 data-lang-key="faq1_title">Como funciona o acesso VIP?</h3>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-lang-key="faq1_text">O acesso é feito através do nosso bot no Telegram. Após a confirmação do pagamento, você recebe um link exclusivo para o canal VIP, onde todo o conteúdo está disponível para você.</p>
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <h3 data-lang-key="faq2_title">Quais são as formas de pagamento?</h3>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-lang-key="faq2_text">Aceitamos diversas formas de pagamento seguras, como Pix, cartão de crédito e outras carteiras digitais. Todas as transações são 100% confidenciais.</p>
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <h3 data-lang-key="faq3_title">O conteúdo é atualizado com frequência?</h3>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p data-lang-key="faq3_text">Sim! Novos conteúdos são adicionados regularmente para garantir que a experiência seja sempre nova e empolgante para os assinantes.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="social-icons">
+                <a href="https://t.me/onlyfansgprv" target="_blank" aria-label="Telegram de Sophie Exclusive"><i class="fa-brands fa-telegram"></i></a>
+            </div>
+            <p data-lang-key="footer_rights">&copy; 2025 Sophie Exclusive. Todos os direitos reservados.</p>
+            <div class="links">
+                <a href="#" data-lang-key="privacy_policy" aria-label="Política de Privacidade">Política de Privacidade</a>
+                |
+                <a href="#" data-lang-key="terms_of_use" aria-label="Termos de Uso">Termos de Uso</a>
+            </div>
+        </footer>
+
+        <a href="https://t.me/SophieExclusive_bot" target="_blank" class="floating-cta" data-lang-key="floating_cta" aria-label="Acessar o canal agora">
+            <i class="fa-brands fa-telegram"></i> Acessar Agora
+        </a>
+    </main>
+
+    <script>
+        const translations = {
+            'pt-BR': {
+                'age_gate_title': 'Você tem 18 anos ou mais?',
+                'age_gate_subtitle': 'Este site contém material adulto. Por favor, confirme sua idade.',
+                'age_gate_confirm': 'Sim, tenho 18 anos ou mais',
+                'age_gate_deny': 'Não, por favor, me tire daqui.',
+                'floating_cta': 'Acessar Agora',
+                'title': 'Sophie Exclusive - Conteúdos VIP',
+                'description': 'Acesse conteúdos exclusivos e sensuais da Sophie. Desfrute de uma experiência VIP e personalizada.',
+                'welcome_title': 'Bem-vindo(a)',
+                'welcome_subtitle': 'Pronto(a) para descobrir?',
+                'lang_pt': 'Português',
+                'lang_en': 'Inglês',
+                'lang_es': 'Espanhol',
+                'welcome_cta': 'Entrar no meu mundo',
+                'nav_about': 'Sobre',
+                'nav_benefits': 'Benefícios',
+                'nav_exclusive_content': 'Conteúdo',
+                'nav_pricing': 'Planos',
+                'nav_reviews': 'Avaliações',
+                'nav_faq': 'FAQ',
+                'header_title': 'Sophie Exclusive',
+                'header_subtitle': 'Conteúdos VIP e Sensuais para Clientes Especiais',
+                'header_cta': 'Acessar Conteúdo VIP',
+                'preview_title': 'Prévia Gratuita',
+                'preview_cta': 'Ver Prévia',
+                'lifetime_title': 'Conteúdo Vitalício',
+                'lifetime_cta': 'Acesso Vitalício',
+                'about_title': 'Olá, Sou a Sophie!',
+                'about_text_intro': 'Bem-vindo(a) ao meu universo exclusivo. Aqui, você encontra uma coleção de conteúdos sensuais e íntimos, criados com muito carinho e dedicação para proporcionar uma experiência única e inesquecível. Minha missão é te levar a uma jornada de descoberta e prazer. Prepare-se para se surpreender!',
+                'about_text_more': 'Acredito que a **intimidade** é uma forma de arte. Cada foto, cada vídeo, é feito para criar uma conexão real e profunda com você. Gosto de explorar a criatividade e a sensualidade de maneiras que você não encontra em outro lugar. Quando você se junta a mim, você se torna parte de algo especial, onde cada detalhe é pensado para sua satisfação e prazer.',
+                'benefits_title': 'Benefícios Exclusivos',
+                'benefit1_title': 'Acesso Ilimitado',
+                'benefit1_text': 'Tenha acesso a todo o meu acervo de fotos e vídeos, sem restrições.',
+                'benefit2_title': 'Conteúdo Fresco',
+                'benefit2_text': 'Novos conteúdos são adicionados semanalmente para você nunca se cansar.',
+                'benefit3_title': 'Privacidade Total',
+                'benefit3_text': 'Sua identidade é 100% protegida. O acesso é seguro e discreto.',
+                'exclusive_content_title': 'Lançamentos Exclusivos',
+                'exclusive_content_subtitle': 'Uma prévia do que te espera. Desbloqueie todo o acervo assinando um dos planos abaixo.',
+                'locked_item': 'Conteúdo Bloqueado',
+                'pricing_title': 'Liberte sua imaginação.',
+                'pricing_spoiler': 'Escolha o plano que te leva a um nível de intimidade que você nunca imaginou.',
+                'plan1_title': 'Acesso Mensal',
+                'plan1_info': 'Acesso por 30 dias',
+                'plan1_item1': 'Conteúdo completo da semana',
+                'plan1_item2': 'Novas postagens exclusivas',
+                'plan1_item3': 'Suporte VIP 24/7',
+                'plan2_title': 'Acesso Vitalício',
+                'plan2_info': 'Acesso ilimitado e exclusivo',
+                'plan2_item1': 'Todo o conteúdo atual e futuro',
+                'plan2_item2': 'Acesso prioritário a lançamentos',
+                'plan2_item3': 'Suporte VIP exclusivo',
+                'buy_button': 'Comprar',
+                'payment_title': 'Métodos de Pagamento',
+                'reviews_title': 'O que os clientes dizem',
+                'review1_text': 'O conteúdo é simplesmente incrível, vale cada centavo!',
+                'review2_text': 'Super recomendo, a experiência VIP é sensacional.',
+                'review3_text': 'Não esperava algo tão profissional e sexy, adorei!',
+                'review4_text': 'Conteúdo exclusivo, de altíssima qualidade, perfeito.',
+                'review5_text': 'Vale muito a pena, atendimento rápido e conteúdo incrível!',
+                'review6_text': 'Simplesmente viciante, não consigo parar de conferir.',
+                'faq_title': 'Perguntas Frequentes',
+                'faq1_title': 'Como funciona o acesso VIP?',
+                'faq1_text': 'O acesso é feito através do nosso bot no Telegram. Após a confirmação do pagamento, você recebe um link exclusivo para o canal VIP, onde todo o conteúdo está disponível para você.',
+                'faq2_title': 'Quais são as formas de pagamento?',
+                'faq2_text': 'Aceitamos diversas formas de pagamento seguras, como Pix, cartão de crédito e outras carteiras digitais. Todas as transações são 100% confidenciais.',
+                'faq3_title': 'O conteúdo é atualizado com frequência?',
+                'faq3_text': 'Sim! Novos conteúdos são adicionados regularmente para garantir que a experiência seja sempre nova e empolgante para os assinantes.',
+                'footer_rights': '&copy; 2025 Sophie Exclusive. Todos os direitos reservados.',
+                'privacy_policy': 'Política de Privacidade',
+                'terms_of_use': 'Termos de Uso'
+            },
+            'en': {
+                'age_gate_title': 'Are you 18 or older?',
+                'age_gate_subtitle': 'This website contains adult material. Please confirm your age.',
+                'age_gate_confirm': 'Yes, I am 18 or older',
+                'age_gate_deny': 'No, please take me away.',
+                'floating_cta': 'Access Now',
+                'title': 'Sophie Exclusive - VIP Content',
+                'description': 'Access Sophie\'s exclusive and sensual content. Enjoy a VIP and personalized experience.',
+                'welcome_title': 'Welcome',
+                'welcome_subtitle': 'Ready to discover?',
+                'lang_pt': 'Portuguese',
+                'lang_en': 'English',
+                'lang_es': 'Spanish',
+                'welcome_cta': 'Enter my world',
+                'nav_about': 'About',
+                'nav_benefits': 'Benefits',
+                'nav_exclusive_content': 'Content',
+                'nav_pricing': 'Plans',
+                'nav_reviews': 'Reviews',
+                'nav_faq': 'FAQ',
+                'header_title': 'Sophie Exclusive',
+                'header_subtitle': 'VIP and Sensual Content for Special Clients',
+                'header_cta': 'Access VIP Content',
+                'preview_title': 'Free Preview',
+                'preview_cta': 'View Preview',
+                'lifetime_title': 'Lifetime Content',
+                'lifetime_cta': 'Lifetime Access',
+                'about_title': 'Hello, I\'m Sophie!',
+                'about_text_intro': 'Welcome to my exclusive world. Here, you\'ll find a collection of sensual and intimate content, created with great care and dedication to provide a unique and unforgettable experience. My mission is to take you on a journey of discovery and pleasure. Prepare to be amazed!',
+                'about_text_more': 'I believe that **intimidade** is a form of art. Every photo, every video, is made to create a real and deep connection with you. I like to explore creativity and sensuality in ways you won\'t find anywhere else. When you join me, you become part of something special, where every detail is designed for your satisfaction and pleasure.',
+                'benefits_title': 'Exclusive Benefits',
+                'benefit1_title': 'Unlimited Access',
+                'benefit1_text': 'Get access to my entire collection of photos and videos, with no restrictions.',
+                'benefit2_title': 'Fresh Content',
+                'benefit2_text': 'New content is added weekly so you\'ll never get bored.',
+                'benefit3_title': 'Complete Privacy',
+                'benefit3_text': 'Your identity is 100% protected. Access is secure and discreet.',
+                'exclusive_content_title': 'Exclusive Releases',
+                'exclusive_content_subtitle': 'A preview of what awaits you. Unlock the entire collection by subscribing to one of the plans below.',
+                'locked_item': 'Locked Content',
+                'pricing_title': 'Unlock your desires.',
+                'pricing_spoiler': 'Choose the plan that takes you to a level of intimacy you never imagined.',
+                'plan1_title': 'Monthly Access',
+                'plan1_info': 'Access for 30 days',
+                'plan1_item1': 'Full content of the week',
+                'plan1_item2': 'New exclusive posts',
+                'plan1_item3': '24/7 VIP Support',
+                'plan2_title': 'Lifetime Access',
+                'plan2_info': 'Unlimited and exclusive access',
+                'plan2_item1': 'All current and future content',
+                'plan2_item2': 'Priority access to new releases',
+                'plan2_item3': 'Exclusive VIP Support',
+                'buy_button': 'Buy',
+                'payment_title': 'Payment Methods',
+                'reviews_title': 'What Our Clients Say',
+                'review1_text': 'The content is simply incredible, worth every penny!',
+                'review2_text': 'I highly recommend it, the VIP experience is sensational.',
+                'review3_text': 'I didn\'t expect something so professional and sexy, I loved it!',
+                'review4_text': 'Exclusive, high-quality content, perfect.',
+                'review5_text': 'It\'s very much worth it, fast service and amazing content!',
+                'review6_text': 'Simply addictive, I can\'t stop checking.',
+                'faq_title': 'Frequently Asked Questions',
+                'faq1_title': 'How does VIP access work?',
+                'faq1_text': 'Access is granted through our Telegram bot. After payment confirmation, you receive an exclusive link to the VIP channel, where all the content is available for you.',
+                'faq2_title': 'What are the payment methods?',
+                'faq2_text': 'We accept various secure payment methods, such as Pix, credit card, and other digital wallets. All transactions are 100% confidential.',
+                'faq3_title': 'Is the content updated frequently?',
+                'faq3_text': 'Yes! New content is added regularly to ensure the experience is always fresh and exciting for subscribers.',
+                'footer_rights': '&copy; 2025 Sophie Exclusive. All rights reserved.',
+                'privacy_policy': 'Privacy Policy',
+                'terms_of_use': 'Terms of Use'
+            },
+            'es': {
+                'age_gate_title': '¿Tienes 18 años o más?',
+                'age_gate_subtitle': 'Este sitio web contiene material para adultos. Por favor, confirma tu edad.',
+                'age_gate_confirm': 'Sí, tengo 18 años o más',
+                'age_gate_deny': 'No, por favor, sácame de aquí.',
+                'floating_cta': 'Acceder Ahora',
+                'title': 'Sophie Exclusive - Contenido VIP',
+                'description': 'Accede al contenido exclusivo y sensual de Sophie. Disfruta de una experiencia VIP y personalizada.',
+                'welcome_title': 'Bienvenido(a)',
+                'welcome_subtitle': '¿Listo para descubrir?',
+                'lang_pt': 'Portugués',
+                'lang_en': 'Inglés',
+                'lang_es': 'Español',
+                'welcome_cta': 'Entra en mi mundo',
+                'nav_about': 'Acerca de',
+                'nav_benefits': 'Beneficios',
+                'nav_exclusive_content': 'Contenido',
+                'nav_pricing': 'Planes',
+                'nav_reviews': 'Reseñas',
+                'nav_faq': 'FAQ',
+                'header_title': 'Sophie Exclusive',
+                'header_subtitle': 'Contenido VIP y Sensual para Clientes Especiales',
+                'header_cta': 'Acceder a Contenido VIP',
+                'preview_title': 'Vista Previa Gratuita',
+                'preview_cta': 'Ver Vista Previa',
+                'lifetime_title': 'Contenido de por Vida',
+                'lifetime_cta': 'Acceso de por Vida',
+                'about_title': '¡Hola, soy Sophie!',
+                'about_text_intro': 'Bienvenido(a) a mi universo exclusivo. Aquí, encontrarás una colección de contenido sensual e íntimo, creado con mucho cariño y dedicación para ofrecer una experiencia única e inolvidable. Mi misión es llevarte a un viaje de descubrimiento y placer. ¡Prepárate para sorprenderte!',
+                'about_text_more': 'Creo que la **intimidade** es una forma de arte. Cada foto, cada video, está hecho para crear una conexión real y profunda contigo. Me gusta explorar la creatividad y la sensualidad de maneras que no encontrarás en otro lugar. Cuando te unes a mí, te conviertes en parte de algo especial, donde cada detalle está diseñado para tu satisfacción y placer.',
+                'benefits_title': 'Beneficios Exclusivos',
+                'benefit1_title': 'Acceso Ilimitado',
+                'benefit1_text': 'Obtén acceso a toda mi colección de fotos y videos, sin restricciones.',
+                'benefit2_title': 'Contenido Fresco',
+                'benefit2_text': 'Se agrega nuevo contenido semanalmente para que nunca te aburras.',
+                'benefit3_title': 'Privacidad Total',
+                'benefit3_text': 'Tu identidad está 100% protegida. El acceso es seguro y discreto.',
+                'exclusive_content_title': 'Lanzamientos Exclusivos',
+                'exclusive_content_subtitle': 'Una vista previa de lo que te espera. Desbloquea toda la colección suscribiéndote a uno de los planes a continuación.',
+                'locked_item': 'Contenido Bloqueado',
+                'pricing_title': 'Libera tu imaginación.',
+                'pricing_spoiler': 'Elige el plan que te llevará a un nivel de intimidad que nunca imaginaste.',
+                'plan1_title': 'Acceso Mensual',
+                'plan1_info': 'Acceso por 30 días',
+                'plan1_item1': 'Contenido completo de la semana',
+                'plan1_item2': 'Nuevas publicaciones exclusivas',
+                'plan1_item3': 'Suporte VIP exclusivo',
+                'buy_button': 'Comprar',
+                'payment_title': 'Métodos de Pago',
+                'reviews_title': 'Lo que dicen los clientes',
+                'review1_text': '¡El contenido es simplemente increíble, vale cada centavo!',
+                'review2_text': 'Lo recomiendo, la experiencia VIP es sensacional.',
+                'review3_text': '¡No esperaba algo tan profesional y sexy, me encantó!',
+                'review4_text': 'Contenido exclusivo, de altísima calidad, perfecto.',
+                'review5_text': '¡Vale la pena, servicio rápido y contenido increíble!',
+                'review6_text': '¡Simplemente adictivo, no puedo dejar de revisarlo!',
+                'faq_title': 'Perguntas Frequentes',
+                'faq1_title': 'Como funciona el acceso VIP?',
+                'faq1_text': 'El acceso es a través de nuestro bot en Telegram. Después de la confirmación del pago, recibirás un enlace exclusivo al canal VIP, donde todo el contenido está disponible para ti.',
+                'faq2_title': 'Cuáles son los métodos de pago?',
+                'faq2_text': 'Aceptamos varias formas de pago seguras, como Pix, tarjeta de crédito y otras billeteras digitales. Todas las transacciones son 100% confidenciales.',
+                'faq3_title': 'El contenido se actualiza con frecuencia?',
+                'faq3_text': 'Sí! Se agrega nuevo contenido regularmente para asegurar que la experiencia sea siempre fresca y emocionante para los suscriptores.',
+                'footer_rights': '&copy; 2025 Sophie Exclusive. Todos los derechos reservados.',
+                'privacy_policy': 'Política de Privacidade',
+                'terms_of_use': 'Términos de Uso'
+            }
+        };
+
+        function updateContent(lang) {
+            document.querySelectorAll('[data-lang-key]').forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                if (translations[lang] && translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('a.buy-button').forEach(element => {
+                 element.innerHTML = `<i class="fa-solid fa-arrow-right"></i> ${translations[lang]['buy_button']}`;
+            });
+            document.querySelector('a.header-cta').innerHTML = `<i class="fa-solid fa-crown"></i> ${translations[lang]['header_cta']}`;
+            document.querySelector('a[data-lang-key="preview_cta"]').innerHTML = `<i class="fa-solid fa-eye"></i> ${translations[lang]['preview_cta']}`;
+            document.querySelector('a[data-lang-key="lifetime_cta"]').innerHTML = `<i class="fa-solid fa-gem"></i> ${translations[lang]['lifetime_cta']}`;
+            document.querySelector('a.welcome-cta').innerHTML = translations[lang]['welcome_cta'];
+            document.querySelector('a.floating-cta').innerHTML = `<i class="fa-brands fa-telegram"></i> ${translations[lang]['floating_cta']}`;
+        }
+
+        function changeLanguage(lang) {
+            updateContent(lang);
+            document.querySelectorAll('.lang-selector-nav button').forEach(button => {
+                button.classList.remove('active');
+            });
+            document.querySelector(`.lang-selector-nav button[onclick="changeLanguage('${lang}')"]`).classList.add('active');
+            localStorage.setItem('site-language', lang);
+        }
+
+        function confirmAge() {
+            localStorage.setItem('age-confirmed', 'true');
+            const ageGate = document.getElementById('age-gate');
+            ageGate.classList.add('hidden');
+            ageGate.addEventListener('transitionend', () => {
+                ageGate.style.display = 'none';
+                showWelcomeScreen();
+            }, { once: true });
+        }
+
+        function showWelcomeScreen() {
+            const welcomeLang = document.getElementById('welcome-screen-lang');
+            welcomeLang.style.display = 'flex';
+            setTimeout(() => welcomeLang.style.opacity = 1, 10);
+        }
+
+        function showMainContent(event) {
+            event.preventDefault();
+            const selectedLang = document.getElementById('welcome-screen-lang').dataset.selectedLang;
+            if (selectedLang) {
+                updateContent(selectedLang);
+                const welcomeLang = document.getElementById('welcome-screen-lang');
+                welcomeLang.classList.add('hidden');
+                welcomeLang.addEventListener('transitionend', () => {
+                    welcomeLang.style.display = 'none';
+                    document.querySelector('main').style.display = 'block';
+                    document.querySelector('body').classList.add('loaded');
+                    document.querySelector(`.lang-selector-nav button[onclick="changeLanguage('${selectedLang}')"]`).classList.add('active');
+                    localStorage.setItem('site-language', selectedLang);
+                }, { once: true });
+            } else {
+                alert('Por favor, escolha um idioma primeiro.');
+            }
+        }
+
+        function selectLanguage(lang) {
+            document.getElementById('welcome-screen-lang').dataset.selectedLang = lang;
+            const welcomeCta = document.querySelector('#welcome-screen-lang .welcome-cta');
+            welcomeCta.style.display = 'inline-block';
+            updateContent(lang);
+        }
+
+        function toggleMenu() {
+            const navbarLinks = document.getElementById('navbar-links');
+            navbarLinks.classList.toggle('active');
+        }
+
+        function toggleFaq(item) {
+            item.classList.toggle('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const ageConfirmed = localStorage.getItem('age-confirmed');
+            const savedLang = localStorage.getItem('site-language');
+
+            if (ageConfirmed === 'true') {
+                document.getElementById('age-gate').style.display = 'none';
+                if (savedLang) {
+                    document.getElementById('welcome-screen-lang').style.display = 'none';
+                    document.querySelector('main').style.display = 'block';
+                    document.querySelector('body').classList.add('loaded');
+                    updateContent(savedLang);
+                    document.querySelector(`.lang-selector-nav button[onclick="changeLanguage('${savedLang}')"]`).classList.add('active');
+                } else {
+                    document.getElementById('welcome-screen-lang').style.display = 'flex';
+                    document.querySelector('#welcome-screen-lang .welcome-cta').style.display = 'none';
+                    document.querySelector('body').classList.add('loaded');
+                }
+            } else {
+                document.getElementById('age-gate').style.display = 'flex';
+                document.getElementById('welcome-screen-lang').style.display = 'none';
+                document.querySelector('main').style.display = 'none';
+                document.querySelector('body').classList.add('loaded');
+            }
+        });
+    </script>
+</body>
+</html>
